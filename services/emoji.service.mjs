@@ -45,18 +45,22 @@ export class EmojiService {
 
   async addEmoji(emojiCode) {
     const dbPromise = new Promise((resolve, reject) => {
-      this.db.run(
+      // If the code already exists, move it to the next id so it becomes the
+      // active (most recent) emoji, matching getActiveEmoji's ORDER BY id DESC.
+      this.db.get(
         `INSERT INTO emoji (code) VALUES (?)
-                  ON CONFLICT(code) DO UPDATE set code=excluded.code`,
+                  ON CONFLICT(code) DO UPDATE
+                  SET id = (SELECT MAX(id) + 1 FROM emoji)
+                  RETURNING id`,
         [emojiCode],
-        function (err) {
+        (err, row) => {
           if (err) {
             reject();
             return console.error(err);
           }
 
-          console.log(`Row upserted with ID: ${this.lastID}`);
-          resolve({ emojiCode: emojiCode, id: this.lastID });
+          console.log(`Row upserted with ID: ${row.id}`);
+          resolve({ emojiCode: emojiCode, id: row.id });
         }
       );
     });
