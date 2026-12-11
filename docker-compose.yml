@@ -1,0 +1,8 @@
+services:
+  sqlite:
+    build: ./docker/sqlite
+    container_name: lux-sqlite
+    volumes:
+      # The API and seed script read/write ./db/lux.db on the host; the container shares the same file.
+      - ./db:/db
+    restart: unless-stopped
