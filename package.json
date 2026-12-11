@@ -17,14 +17,18 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@fastify/cors": "^8.4.0",
-    "@fastify/websocket": "^8.2.0",
-    "fastify": "^4.23.2",
-    "sqlite3": "^5.1.6"
+    "@fastify/cors": "^11.4.3",
+    "@fastify/websocket": "^11.3.8",
+    "fastify": "^5.12.8",
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "husky": "^8.0.3",
-    "nodemon": "^3.0.1",
+    "nodemon": "^3.1.14",
     "prettier": "^3.0.3"
+  },
+  "overrides": {
+    "tar": "^8.1.7",
+    "minimatch": "^11.0.12"
   }
 }

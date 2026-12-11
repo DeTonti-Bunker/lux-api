@@ -16,11 +16,11 @@ async function luxRoutes(fastify, options) {
 
   const luxService = new LuxService(db);
 
-  fastify.get('/status', { websocket: true }, (connection, req) => {
+  fastify.get('/status', { websocket: true }, (socket, req) => {
     console.log('status...');
-    connection.socket.on('message', async (message) => {
+    socket.on('message', async (message) => {
       const currentLuxValue = await luxService.getCurrentLuxValue();
-      connection.socket.send(`${currentLuxValue?.luxValue}`);
+      socket.send(`${currentLuxValue?.luxValue}`);
     });
   });
 

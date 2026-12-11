@@ -33,26 +33,22 @@ async function emojiRoutes(fastify, options) {
   });
 
   const clients = new Map();
-  fastify.get(
-    '/api/emoji/status',
-    { websocket: true },
-    async (connection, req) => {
-      const emojiCode = await emojiService.getActiveEmoji();
-      connection.socket.send(`${emojiCode.emojiCode}`);
+  fastify.get('/api/emoji/status', { websocket: true }, async (socket, req) => {
+    const emojiCode = await emojiService.getActiveEmoji();
+    socket.send(`${emojiCode.emojiCode}`);
 
-      const clientId = Math.random().toString(36).substring(2);
-      clients.set(clientId, connection);
+    const clientId = Math.random().toString(36).substring(2);
+    clients.set(clientId, socket);
 
-      connection.socket.on('close', () => {
-        clients.delete(clientId);
-      });
-    }
-  );
+    socket.on('close', () => {
+      clients.delete(clientId);
+    });
+  });
 
   function broadcastEmoji(emojiCode) {
     for (const [clientId, client] of clients) {
-      if (client.socket.readyState === 1) {
-        client.socket.send(`${emojiCode}`);
+      if (client.readyState === 1) {
+        client.send(`${emojiCode}`);
       }
     }
   }
