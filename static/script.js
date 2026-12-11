@@ -1,7 +1,8 @@
 const lightbulb = document.querySelector('.lightbulb');
-const http = '{{HTTP}}';
-const ws = '{{WSS}}';
-const rootUrl = '{{ROOT_URL}}';
+// Use the host the page was served from, so this works locally and in production.
+const http = window.location.protocol === 'https:' ? 'https' : 'http';
+const ws = window.location.protocol === 'https:' ? 'wss' : 'ws';
+const rootUrl = window.location.host;
 
 function setBrightness(value) {
   console.log('setting brightness', value);

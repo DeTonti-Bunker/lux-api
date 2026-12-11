@@ -42,20 +42,7 @@ async function staticRoutes(fastify, options) {
     const filePath = path.join(process.cwd(), 'static', 'script.js');
 
     try {
-      let data = fs.readFileSync(filePath, 'utf8');
-
-      if (process.env.LUX_API_MODE) {
-        data = data
-          .replace('{{HTTP}}', 'http')
-          .replace('{{WSS}}', 'ws')
-          .replace('{{ROOT_URL}}', 'localhost:3000');
-      } else {
-        data = data
-          .replace('{{HTTP}}', 'https')
-          .replace('{{WSS}}', 'wss')
-          .replace('{{ROOT_URL}}', 'detontibunker.duckdns.org');
-      }
-
+      const data = fs.readFileSync(filePath, 'utf8');
       reply.header('Content-Type', 'application/javascript').send(data);
     } catch (error) {
       console.log(error);
